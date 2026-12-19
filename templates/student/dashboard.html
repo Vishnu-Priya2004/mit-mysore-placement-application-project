@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Welcome, {{ s.name }}</h1><p class="sub">{{ s.usn }}{% if s.branch %} &middot; {{ BRANCHES[s.branch] }}{% endif %}</p>
+{% if not complete %}
+<div class="flash warn">Your academic profile is incomplete. <a href="{{ url_for('student_profile') }}">Add your 10th, PUC and graduation marks</a> to see eligible jobs and apply.</div>
+{% endif %}
+<div class="grid g4" style="margin-bottom:18px">
+  <div class="stat"><b>{{ eligible if complete else '-' }}</b><span>Jobs you are eligible for</span></div>
+  <div class="stat"><b>{{ total }}</b><span>Applications</span></div>
+  <div class="stat"><b>{{ counts['Shortlisted'] + counts['Interview'] }}</b><span>Shortlisted / Interview</span></div>
+  <div class="stat"><b>{{ counts['Selected'] }}</b><span>Offers</span></div>
+</div>
+<div class="card">
+  <h2>Recent applications</h2>
+  {% if apps %}
+  <table><tr><th>Company</th><th>Role</th><th>Status</th></tr>
+  {% for a in apps %}<tr><td>{{ a.company }}</td><td>{{ a.title }}</td><td><span class="badge b-{{ a.status }}">{{ a.status }}</span></td></tr>{% endfor %}
+  </table>
+  {% else %}<p class="muted">No applications yet. <a href="{{ url_for('student_jobs') }}">Browse jobs</a>.</p>{% endif %}
+</div>
+{% endblock %}

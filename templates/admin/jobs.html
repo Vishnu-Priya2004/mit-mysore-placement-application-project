@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Jobs{% endblock %}
+{% block content %}
+<h1>Job Drives</h1><p class="sub">Minimum criteria set here are applied automatically when students apply.</p>
+<p><a class="btn" href="{{ url_for('admin_job_form') }}">Post new job</a></p>
+<div class="card scroll"><table>
+<tr><th>Company / Role</th><th>Min 10th / PUC / BE</th><th>Backlogs</th><th>Branches</th><th>Deadline</th><th>Apps (failed)</th><th>Status</th><th></th></tr>
+{% for j in rows %}<tr>
+  <td><b>{{ j.company }}</b><br>{{ j.title }}{% if j.package_lpa %}<br><span class="small muted">{{ '%g' % j.package_lpa }} LPA</span>{% endif %}</td>
+  <td>{{ '%g' % j.min_tenth }}% / {{ '%g' % j.min_puc }}% / {{ '%g' % j.min_ug }}%</td>
+  <td>{{ '≤ %d' % j.max_backlogs if j.max_backlogs is not none else 'Any' }}</td>
+  <td class="small">{{ j.branches }}</td><td>{{ j.deadline or '-' }}</td>
+  <td>{{ j.apps }} ({{ j.failed }})</td>
+  <td><span class="badge {{ 'b-ok' if j.active else '' }}">{{ 'Active' if j.active else 'Closed' }}</span></td>
+  <td style="white-space:nowrap">
+    <a class="btn sm sec" href="{{ url_for('admin_applications', job=j.id) }}">Applicants</a>
+    <a class="btn sm sec" href="{{ url_for('admin_job_eligible', job_id=j.id) }}">Eligible</a>
+    <a class="btn sm sec" href="{{ url_for('admin_job_form', job_id=j.id) }}">Edit</a>
+    <form class="inline" method="post" action="{{ url_for('admin_job_toggle', job_id=j.id) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button class="btn sm sec">{{ 'Close' if j.active else 'Reopen' }}</button></form>
+  </td></tr>
+{% else %}<tr><td colspan="8" class="muted">No jobs posted yet.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

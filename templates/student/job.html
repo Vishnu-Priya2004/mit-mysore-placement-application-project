@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ j.title }}{% endblock %}
+{% block content %}
+<h1>{{ j.title }}</h1><p class="sub">{{ j.company }}{% if j.location %} &middot; {{ j.location }}{% endif %}{% if j.package_lpa %} &middot; {{ '%g' % j.package_lpa }} LPA{% endif %}{% if j.deadline %} &middot; Apply by {{ j.deadline }}{% endif %}</p>
+<div class="grid g2">
+  <div class="card"><h2>Job description</h2>
+    <p style="white-space:pre-wrap">{{ j.description or 'No description provided.' }}</p>
+    {% if j.cdesc %}<h2>About {{ j.company }}</h2><p>{{ j.cdesc }}</p>{% endif %}
+  </div>
+  <div>
+    <div class="card"><h2>Step 1: Eligibility screening</h2>
+      {% if res %}
+      <table class="checks"><tr><th>Criteria</th><th>Required</th><th>You</th><th></th></tr>
+      {% for c in res.checks %}<tr><td>{{ c.label }}</td><td>{{ c.required }}</td><td>{{ c.actual }}</td><td class="{{ 'ok' if c.ok else 'no' }}">{{ 'Pass' if c.ok else 'Fail' }}</td></tr>{% endfor %}
+      </table>
+      <p>{% if res.passed %}<span class="badge b-ok">You meet all criteria</span>{% else %}<span class="badge b-bad">You do not meet the criteria</span>{% endif %}</p>
+      {% else %}<p class="muted">Complete your <a href="{{ url_for('student_profile') }}">profile</a> to check eligibility.</p>{% endif %}
+    </div>
+    <div class="card"><h2>Skill match: {{ pct }}%</h2>
+      <p class="small muted">Informational only - does not affect screening. Add missing skills to your resume if you genuinely have them.</p>
+      {% if matched %}<p>Matched: {% for m in matched %}<span class="badge b-ok">{{ m }}</span> {% endfor %}</p>{% endif %}
+      {% if missing %}<p>Missing: {% for m in missing %}<span class="badge b-warn">{{ m }}</span> {% endfor %}</p>{% endif %}
+    </div>
+    <div class="card">
+      {% if app %}<p>Your application: <span class="badge b-{{ app.status }}">{{ app.status }}</span></p>
+        {% if app.screening_reasons %}<p class="small muted">{{ app.screening_reasons }}</p>{% endif %}
+      {% elif closed %}<p><span class="badge">Applications closed</span></p>
+      {% else %}
+      <form method="post" action="{{ url_for('apply', job_id=j.id) }}">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <button class="btn" {{ 'disabled' if not complete }}>Apply &amp; run screening</button>
+        <p class="small muted">Applying runs the screening automatically. Eligible applications go to the company; others are recorded as "Screening Failed".</p>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

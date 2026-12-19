@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Companies{% endblock %}
+{% block content %}
+<h1>Companies</h1><p class="sub">Add recruiting companies, then post their job drives with minimum criteria.</p>
+<div class="grid g2">
+  <div class="card scroll"><table><tr><th>Company</th><th>Website</th><th>Jobs</th></tr>
+  {% for c in rows %}<tr><td><b>{{ c.name }}</b><br><span class="small muted">{{ c.description or '' }}</span></td><td>{{ c.website or '-' }}</td><td>{{ c.jobs }}</td></tr>
+  {% else %}<tr><td colspan="3" class="muted">No companies yet.</td></tr>{% endfor %}</table></div>
+  <div class="card"><h2>Add company</h2>
+    <form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
+      <label>Name</label><input name="name" required>
+      <label>Website</label><input name="website">
+      <label>About</label><textarea name="description"></textarea>
+      <p><button class="btn">Add company</button></p></form></div>
+</div>
+{% endblock %}

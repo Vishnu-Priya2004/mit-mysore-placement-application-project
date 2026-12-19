@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Jobs{% endblock %}
+{% block content %}
+<h1>Campus Drives</h1><p class="sub">Eligibility is checked against your profile marks.</p>
+{% if not complete %}<div class="flash warn">Complete your <a href="{{ url_for('student_profile') }}">academic profile</a> to see whether you are eligible.</div>{% endif %}
+<div class="card scroll"><table>
+<tr><th>Company / Role</th><th>Package</th><th>Min 10th / PUC / BE</th><th>Deadline</th><th>Eligibility</th><th></th></tr>
+{% for r in rows %}{% set j = r.j %}
+<tr>
+  <td><b>{{ j.company }}</b><br>{{ j.title }}</td>
+  <td>{{ '%g LPA' % j.package_lpa if j.package_lpa else '-' }}</td>
+  <td>{{ '%g' % j.min_tenth }}% / {{ '%g' % j.min_puc }}% / {{ '%g' % j.min_ug }}%</td>
+  <td>{{ j.deadline or '-' }}</td>
+  <td>
+    {% if r.applied %}<span class="badge b-{{ r.applied }}">{{ r.applied }}</span>
+    {% elif r.closed %}<span class="badge">Closed</span>
+    {% elif r.eligible is none %}<span class="badge">Profile incomplete</span>
+    {% elif r.eligible %}<span class="badge b-ok">Eligible</span>
+    {% else %}<span class="badge b-bad">Not eligible</span>{% endif %}
+  </td>
+  <td><a class="btn sm sec" href="{{ url_for('student_job', job_id=j.id) }}">View</a></td>
+</tr>
+{% else %}<tr><td colspan="6" class="muted">No active drives right now.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Placement Cell{% endblock %} | {{ COLLEGE_SHORT }}</title>
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav>
+  <a class="logo" href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='logo.jpg') }}" alt="{{ COLLEGE_NAME }} logo"><span>{{ COLLEGE_SHORT }} &middot; Placement Cell</span></a>
+  {% if role == 'student' %}
+    <a href="{{ url_for('student_dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('student_profile') }}">My Profile</a>
+    <a href="{{ url_for('student_jobs') }}">Jobs</a>
+    <a href="{{ url_for('student_applications') }}">My Applications</a>
+    <a href="{{ url_for('student_resume') }}">Resume</a>
+  {% elif role == 'admin' %}
+    <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('admin_companies') }}">Companies</a>
+    <a href="{{ url_for('admin_jobs') }}">Jobs</a>
+    <a href="{{ url_for('admin_applications') }}">Applications</a>
+    <a href="{{ url_for('admin_students') }}">Students</a>
+  {% endif %}
+  <span class="sp"></span>
+  {% if role %}
+    <form class="inline" method="post" action="{{ url_for('logout') }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button>Logout</button></form>
+  {% else %}
+    <a href="{{ url_for('login') }}">Login</a><a href="{{ url_for('register') }}">Student Register</a>
+  {% endif %}
+</nav>
+<main>
+  {% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

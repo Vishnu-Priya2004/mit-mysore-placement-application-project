@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Students{% endblock %}
+{% block content %}
+<h1>Students</h1><p class="sub">{{ rows|length }} registered. <a href="{{ url_for('export_students') }}">Export CSV</a></p>
+<div class="card scroll"><table>
+<tr><th>Student</th><th>Branch</th><th>10th</th><th>PUC</th><th>BE %</th><th>Backlogs</th><th>Applications</th><th>Offers</th><th>Resume</th></tr>
+{% for s in rows %}<tr>
+  <td><b>{{ s.name }}</b><br><span class="small muted">{{ s.usn }} &middot; {{ s.email }}</span></td>
+  <td>{{ s.branch or '-' }}</td><td>{{ s.tenth_pct if s.tenth_pct is not none else '-' }}</td>
+  <td>{{ s.puc_pct if s.puc_pct is not none else '-' }}</td><td>{{ s.ug_pct if s.ug_pct is not none else '-' }}</td>
+  <td>{{ s.backlogs or 0 }}</td><td>{{ s.apps }}</td><td>{{ s.offers }}</td>
+  <td><a href="{{ url_for('admin_student_resume', sid=s.id) }}">PDF</a></td></tr>
+{% else %}<tr><td colspan="9" class="muted">No students yet.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}My Applications{% endblock %}
+{% block content %}
+<h1>My Applications</h1><p class="sub">Status of every drive you applied to.</p>
+<div class="card scroll"><table>
+<tr><th>Company</th><th>Role</th><th>Package</th><th>Applied</th><th>Status</th><th>Screening notes</th></tr>
+{% for a in apps %}<tr>
+  <td>{{ a.company }}</td><td>{{ a.title }}</td><td>{{ '%g LPA' % a.package_lpa if a.package_lpa else '-' }}</td>
+  <td>{{ a.applied_at[:10] }}</td><td><span class="badge b-{{ a.status }}">{{ a.status }}</span></td>
+  <td class="small">{{ a.screening_reasons or 'Passed all criteria' }}</td>
+</tr>{% else %}<tr><td colspan="6" class="muted">Nothing yet. <a href="{{ url_for('student_jobs') }}">Browse jobs</a>.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

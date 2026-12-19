@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}ATS Resume{% endblock %}
+{% block content %}
+<h1>ATS-Friendly Resume</h1><p class="sub">Generated from your profile. Single column, standard headings and fonts, no tables or images, so recruiters' ATS software can read it correctly.</p>
+<p><a class="btn" href="{{ url_for('student_resume_pdf') }}">Download PDF</a> <a class="btn sec" href="{{ url_for('student_resume_txt') }}">Download plain text</a> <a class="btn sec" href="{{ url_for('student_profile') }}">Edit profile</a></p>
+<div class="grid g2">
+  <div><pre class="resume">{{ text }}</pre></div>
+  <div class="card"><h2>ATS readiness: {{ score }}%</h2>
+    {% for ok, msg in checks %}<div class="chk {{ 'ok' if ok else 'no' }}">{{ msg }}</div>{% endfor %}
+    <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+    <p class="small muted">Tips: keep it to one page, use standard keywords from the job description, start bullets with action verbs, put numbers on results (e.g. "reduced load time by 30%"), and always submit as PDF or the format the company asks for.</p>
+  </div>
+</div>
+{% endblock %}

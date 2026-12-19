@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h1>Placement Officer Dashboard</h1><p class="sub">Overview of the current placement season.</p>
+<div class="grid g3" style="margin-bottom:18px">
+  <div class="stat"><b>{{ stats.students }}</b><span>Registered students</span></div>
+  <div class="stat"><b>{{ stats.companies }}</b><span>Companies</span></div>
+  <div class="stat"><b>{{ stats.jobs }}</b><span>Active job drives</span></div>
+  <div class="stat"><b>{{ stats.applications }}</b><span>Applications</span></div>
+  <div class="stat"><b>{{ stats.failed }}</b><span>Auto-rejected by screening</span></div>
+  <div class="stat"><b>{{ stats.selected }}</b><span>Selected</span></div>
+</div>
+<div class="card"><h2>Applications by company</h2>
+<table><tr><th>Company</th><th>Applications</th><th>Selected</th></tr>
+{% for r in by_company %}<tr><td>{{ r.name }}</td><td>{{ r.apps }}</td><td>{{ r.selected or 0 }}</td></tr>
+{% else %}<tr><td colspan="3" class="muted">No data yet.</td></tr>{% endfor %}</table></div>
+<p><a class="btn" href="{{ url_for('admin_job_form') }}">Post a job</a>
+<a class="btn sec" href="{{ url_for('export_applications') }}">Export applications (CSV)</a>
+<a class="btn sec" href="{{ url_for('export_students') }}">Export students (CSV)</a></p>
+{% endblock %}

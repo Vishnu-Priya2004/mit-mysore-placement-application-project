@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <img class="auth-logo" src="{{ url_for('static', filename='logo.jpg') }}" alt="{{ COLLEGE_SHORT }} logo">
+  <h1>Login</h1><p class="sub">Students: email or USN. Placement officer: official email.</p>
+  <form method="post">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+    <label>Email or USN</label><input name="email" required autofocus>
+    <label>Password</label><input type="password" name="password" required>
+    <p><button class="btn">Login</button> <a class="small" href="{{ url_for('register') }}">New student? Register</a></p>
+  </form>
+</div>
+{% endblock %}

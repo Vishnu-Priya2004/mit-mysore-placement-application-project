@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Eligible students{% endblock %}
+{% block content %}
+<h1>{{ j.company }} - {{ j.title }}</h1>
+<p class="sub">Pre-screening preview: min 10th {{ '%g' % j.min_tenth }}% &middot; PUC {{ '%g' % j.min_puc }}% &middot; BE {{ '%g' % j.min_ug }}% &middot; backlogs {{ j.max_backlogs if j.max_backlogs is not none else 'any' }} &middot; branches {{ j.branches }}. {{ rows|selectattr('ok')|list|length }} of {{ rows|length }} students (with complete profiles) are eligible.</p>
+<div class="card scroll"><table>
+<tr><th>Student</th><th>10th / PUC / BE</th><th>Eligible?</th><th>Applied?</th></tr>
+{% for r in rows %}<tr>
+  <td><b>{{ r.s.name }}</b><br><span class="small muted">{{ r.s.usn }} &middot; {{ r.s.branch }}</span></td>
+  <td>{{ r.s.tenth_pct }} / {{ r.s.puc_pct }} / {{ r.s.ug_pct }}</td>
+  <td>{% if r.ok %}<span class="badge b-ok">Eligible</span>{% else %}<span class="badge b-bad">No</span><br><span class="small muted">{{ r.reasons }}</span>{% endif %}</td>
+  <td>{{ 'Yes' if r.applied else '-' }}</td></tr>
+{% else %}<tr><td colspan="4" class="muted">No students with complete profiles.</td></tr>{% endfor %}
+</table></div>
+<a class="btn sec" href="{{ url_for('admin_jobs') }}">Back</a>
+{% endblock %}

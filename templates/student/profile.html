@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<h1>My Profile</h1><p class="sub">Marks entered here are used for automatic screening and your resume. Enter them exactly as on your marks cards.</p>
+<form method="post">
+<input type="hidden" name="_csrf" value="{{ csrf_token }}">
+
+<div class="card"><h2>Personal</h2>
+  <div class="row">
+    <div><label>Full name</label><input name="name" value="{{ s.name or '' }}" required></div>
+    <div><label>USN</label><input value="{{ s.usn }}" disabled></div>
+    <div><label>Phone</label><input name="phone" value="{{ s.phone or '' }}"></div>
+    <div><label>City</label><input name="city" value="{{ s.city or '' }}" placeholder="Mysuru, Karnataka"></div>
+    <div><label>LinkedIn URL</label><input name="linkedin" value="{{ s.linkedin or '' }}"></div>
+    <div><label>GitHub URL</label><input name="github" value="{{ s.github or '' }}"></div>
+  </div>
+</div>
+
+<div class="card"><h2>Academics (used for screening)</h2>
+  <div class="row">
+    <div><label>10th (SSLC) percentage *</label><input type="number" step="0.01" min="0" max="100" name="tenth_pct" value="{{ s.tenth_pct if s.tenth_pct is not none else '' }}" required></div>
+    <div><label>10th school</label><input name="tenth_school" value="{{ s.tenth_school or '' }}"></div>
+    <div><label>10th year of passing</label><input type="number" name="tenth_year" value="{{ s.tenth_year or '' }}"></div>
+  </div>
+  <div class="row">
+    <div><label>PUC / 12th / Diploma percentage *</label><input type="number" step="0.01" min="0" max="100" name="puc_pct" value="{{ s.puc_pct if s.puc_pct is not none else '' }}" required></div>
+    <div><label>PUC college</label><input name="puc_college" value="{{ s.puc_college or '' }}"></div>
+    <div><label>PUC year of passing</label><input type="number" name="puc_year" value="{{ s.puc_year or '' }}"></div>
+  </div>
+  <div class="row">
+    <div><label>Branch *</label>
+      <select name="branch" required><option value="">Select</option>
+      {% for code, nm in BRANCHES.items() %}<option value="{{ code }}" {{ 'selected' if s.branch == code }}>{{ nm }}</option>{% endfor %}</select></div>
+    <div><label>BE aggregate so far *</label><input type="number" step="0.01" min="0" max="100" name="ug_raw" value="{{ s.ug_raw if s.ug_raw is not none else '' }}" required></div>
+    <div><label>Entered as</label>
+      <select name="ug_scale"><option value="percentage" {{ 'selected' if s.ug_scale != 'cgpa' }}>Percentage</option><option value="cgpa" {{ 'selected' if s.ug_scale == 'cgpa' }}>CGPA (out of 10)</option></select>
+      <div class="hint">CGPA is converted with the VTU formula: (CGPA - 0.75) x 10</div></div>
+    <div><label>Active backlogs</label><input type="number" min="0" name="backlogs" value="{{ s.backlogs or 0 }}"></div>
+    <div><label>Year of passing (BE)</label><input type="number" name="year_of_passing" value="{{ s.year_of_passing or '' }}" placeholder="2027"></div>
+  </div>
+</div>
+
+<div class="card"><h2>Resume content (ATS-friendly)</h2>
+  <label>Professional summary</label><textarea name="summary" placeholder="2-3 lines: your branch, strongest skills and the kind of role you want.">{{ s.summary or '' }}</textarea>
+  <label>Skills</label><textarea name="skills" placeholder="Python, Java, SQL, HTML, CSS, JavaScript, React, Git, Data Structures">{{ s.skills or '' }}</textarea>
+  <div class="hint">Comma separated. Use standard keyword names as they appear in job descriptions - they are matched against each job's required skills.</div>
+  <label>Projects</label><textarea name="projects" rows="6">{{ s.projects or '' }}</textarea>
+  <div class="hint">One project per block, blank line between blocks. First line = title and tech stack; following lines = bullet points (what you built, result).</div>
+  <label>Internships / experience</label><textarea name="experience">{{ s.experience or '' }}</textarea>
+  <div class="hint">Same format: first line "Role, Company (Month Year - Month Year)", then bullets.</div>
+  <label>Certifications</label><textarea name="certifications">{{ s.certifications or '' }}</textarea>
+  <label>Achievements</label><textarea name="achievements">{{ s.achievements or '' }}</textarea>
+  <div class="hint">One item per line.</div>
+</div>
+<button class="btn">Save profile</button>
+</form>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+  <img class="hero-logo" src="{{ url_for('static', filename='logo.jpg') }}" alt="{{ COLLEGE_NAME }} logo">
+  <h1>{{ COLLEGE_NAME }}<br>Training &amp; Placement Cell</h1>
+  <p>Apply to campus drives with automatic eligibility screening on your 10th, PUC and graduation percentages, and generate an ATS-friendly resume in one click.</p>
+  <a class="btn" href="{{ url_for('register') }}">Student Registration</a>
+  <a class="btn sec" href="{{ url_for('login') }}">Login</a>
+</div>
+<div class="grid g3">
+  <div class="card"><h2>1. Complete profile</h2><p class="muted">Enter 10th, PUC / 12th and BE marks, skills and projects.</p></div>
+  <div class="card"><h2>2. Auto screening</h2><p class="muted">When you apply, your marks are checked against the company's minimum criteria instantly.</p></div>
+  <div class="card"><h2>3. Track &amp; get hired</h2><p class="muted">Shortlisted, interview and selected status updates from the placement officer.</p></div>
+</div>
+{% endblock %}
